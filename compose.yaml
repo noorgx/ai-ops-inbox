@@ -1,0 +1,54 @@
+# AI ops inbox: test mailbox, the inbox API, n8n for connectors, Postgres for both.
+name: inbox
+services:
+  db:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: inbox, POSTGRES_PASSWORD: inbox-local-only, POSTGRES_DB: inbox }
+    volumes: [pg:/var/lib/postgresql/data, './infra/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro']
+    ports: ['5434:5432']
+    healthcheck: { test: ['CMD', 'pg_isready', '-U', 'inbox'], interval: 3s, retries: 30 }
+
+  mailpit:
+    # Stands in for Gmail/IMAP locally: SMTP in on 1025, REST API and web UI on 8025.
+    image: axllent/mailpit:v1.35.1
+    restart: unless-stopped
+    ports: ['8025:8025', '1025:1025']
+    environment: { MP_MAX_MESSAGES: '5000' }
+
+  api:
+    build: .
+    restart: unless-stopped
+    ports: ['8000:8000']
+    environment:
+      DATABASE_URL: postgresql://inbox:inbox-local-only@db:5432/inbox
+      MAILPIT_URL: http://mailpit:8025
+      EXTRACTOR: ${EXTRACTOR:-auto}          # auto: Claude if ANTHROPIC_API_KEY is set, else rules
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-}
+      SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET:-local-test-signing-secret}   # local default; set the real one from your Slack app
+      SLACK_CHANNEL: ${SLACK_CHANNEL:-#ops-review}
+      AIRTABLE_TOKEN: ${AIRTABLE_TOKEN:-}        # optional mirror of routed records
+      AIRTABLE_BASE_ID: ${AIRTABLE_BASE_ID:-}
+    depends_on: { db: { condition: service_healthy } }
+
+  n8n:
+    image: n8nio/n8n:3.6.4
+    restart: unless-stopped
+    ports: ['5678:5678']
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: db
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: inbox
+      DB_POSTGRESDB_PASSWORD: inbox-local-only
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-n8n-local-only-key}
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+      N8N_PERSONALIZATION_ENABLED: 'false'
+      GENERIC_TIMEZONE: UTC
+    volumes: [n8n:/home/node/.n8n, './n8n:/workflows:ro']
+    depends_on: { db: { condition: service_healthy } }
+
+volumes: { pg: {}, n8n: {} }
