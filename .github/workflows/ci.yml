@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    # Checks, provider request shapes (fake Claude/OpenAI clients), Slack signatures. No network, no cost.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check app eval scripts tests
+      - run: uv run pytest -m "not stack and not live_llm" -q
+
+  stack:
+    # Real intake: SMTP -> Mailpit -> n8n schedule -> API, and form -> n8n webhook -> API; decisions scored
+    # against ground truth. Then the API tests and the rules baseline eval (OCR included).
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - name: Start the stack
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Import and publish n8n workflows
+        run: scripts/n8n-setup.sh
+      - name: End to end through the real intake (scored)
+        run: uv run python scripts/e2e.py
+      - name: API tests (idempotency, review, signed Slack actions)
+        run: uv run pytest -m stack -q
+      - name: Rules baseline eval (no key, includes OCR of scanned invoices)
+        run: |
+          mkdir -p eval/results && chmod a+rwx eval/results
+          docker compose run --rm -T --no-deps -v "$PWD/eval/results:/out" -e EVAL_OUT=/out api python eval/run_eval.py --provider rules
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-results, path: eval/results }
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 80 api n8n

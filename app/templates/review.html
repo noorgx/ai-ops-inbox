@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review queue</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css">
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none"><div class="container-xl">
+    <span class="navbar-brand">Ops inbox</span>
+    <div class="navbar-nav flex-row order-md-last text-secondary">
+      {{ stats['items'] }} items · {{ stats['auto'] }} auto · {{ stats['pending'] }} waiting · {{ stats['discarded'] }} spam
+    </div>
+  </div></header>
+  <div class="page-body"><div class="container-xl">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">Needs a person ({{ rows|length }})</h3></div>
+      {% if rows %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr><th>#</th><th>Type</th><th>From / subject</th><th>Why it is here</th><th class="w-1"></th></tr></thead>
+          <tbody>
+          {% for r in rows %}
+            <tr>
+              <td class="text-secondary">{{ r.id }}</td>
+              <td><span class="badge bg-blue-lt">{{ r.category }}</span></td>
+              <td><div>{{ r.subject }}</div><div class="text-secondary small">{{ r.sender }} · {{ r.summary }}</div></td>
+              <td class="small">{{ r.reasons | join('; ') }}</td>
+              <td class="text-nowrap">
+                <form method="post" action="/review/{{ r.id }}/approve" class="d-inline"><button class="btn btn-sm btn-primary">Approve</button></form>
+                <form method="post" action="/review/{{ r.id }}/reject" class="d-inline"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="card-body text-secondary">Nothing waiting.</div>
+      {% endif %}
+    </div>
+  </div></div>
+</div>
+</body>
+</html>

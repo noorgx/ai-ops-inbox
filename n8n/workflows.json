@@ -1,0 +1,220 @@
+[
+  {
+    "id": "mailboxIntake01",
+    "name": "Mailbox intake",
+    "active": true,
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "name": "Every minute",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n2",
+        "name": "Unread messages",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          220,
+          0
+        ],
+        "parameters": {
+          "method": "GET",
+          "url": "http://mailpit:8025/api/v1/search",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "query",
+                "value": "is:unread"
+              },
+              {
+                "name": "limit",
+                "value": "50"
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "n3",
+        "name": "One item per message",
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1.1,
+        "position": [
+          440,
+          0
+        ],
+        "parameters": {
+          "fieldToSplitOut": "messages",
+          "options": {}
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Classify and route",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          660,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "=http://api:8000/intake/mailpit/{{ $json.ID }}",
+          "options": {
+            "timeout": 120000,
+            "batching": {
+              "batch": {
+                "batchSize": 1
+              }
+            }
+          }
+        },
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 5000
+      }
+    ],
+    "connections": {
+      "Every minute": {
+        "main": [
+          [
+            {
+              "node": "Unread messages",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Unread messages": {
+        "main": [
+          [
+            {
+              "node": "One item per message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "One item per message": {
+        "main": [
+          [
+            {
+              "node": "Classify and route",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "contactForm0001",
+    "name": "Contact form",
+    "active": true,
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "f1",
+        "name": "Website form",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.3,
+        "position": [
+          0,
+          0
+        ],
+        "webhookId": "6f9d2c1e-3b7a-4e55-9a1c-0c2b8f4d7a10",
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "contact",
+          "responseMode": "lastNode",
+          "options": {}
+        }
+      },
+      {
+        "id": "f2",
+        "name": "Classify and route",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          240,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://api:8000/forms/contact",
+          "sendBody": true,
+          "contentType": "form-urlencoded",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "name",
+                "value": "={{ $json.body.name }}"
+              },
+              {
+                "name": "email",
+                "value": "={{ $json.body.email || '' }}"
+              },
+              {
+                "name": "company",
+                "value": "={{ $json.body.company || '' }}"
+              },
+              {
+                "name": "message",
+                "value": "={{ $json.body.message }}"
+              },
+              {
+                "name": "submission_id",
+                "value": "={{ $json.body.submission_id || $execution.id }}"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 120000
+          }
+        },
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 5000
+      }
+    ],
+    "connections": {
+      "Website form": {
+        "main": [
+          [
+            {
+              "node": "Classify and route",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]
