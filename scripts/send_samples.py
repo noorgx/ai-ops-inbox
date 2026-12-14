@@ -3,6 +3,8 @@ import json
 import os
 import smtplib
 import sys
+import time
+import urllib.error
 import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
@@ -38,8 +40,16 @@ def main() -> int:
         payload = {"name": fields.get("Name", ""), "email": fields.get("Email", ""), "company": fields.get("Company", ""),
                    "message": fields.get("Message", ""), "submission_id": it["id"]}
         req = urllib.request.Request(WEBHOOK, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            r.read()
+        for attempt in range(13):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    r.read()
+                break
+            except urllib.error.HTTPError as e:
+                # Right after a restart n8n is healthy before its published webhooks are registered (404).
+                if e.code != 404 or attempt == 12:
+                    raise
+                time.sleep(5)
         forms += 1
     print(f"sent {sent} emails to Mailpit, {forms} forms to the n8n webhook")
     return 0
