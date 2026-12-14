@@ -1,0 +1,727 @@
+[
+ {
+  "id": "inv-00",
+  "source": "email",
+  "sender": "billing@northwind.example.test",
+  "subject": "Invoice INV-20260000",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-00.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Northwind Paper Co",
+   "invoice_number": "INV-20260000",
+   "total": "3361.50",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-01",
+  "source": "email",
+  "sender": "billing@meridian.example.test",
+  "subject": "Invoice INV-20260001",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-01.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Meridian IT Parts",
+   "invoice_number": "INV-20260001",
+   "total": "52.92",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-02",
+  "source": "email",
+  "sender": "billing@northwind.example.test",
+  "subject": "Invoice INV-20260002",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-02.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Northwind Paper Co",
+   "invoice_number": "INV-20260002",
+   "total": "1953.07",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-03",
+  "source": "email",
+  "sender": "billing@blue.example.test",
+  "subject": "Invoice INV-20260003",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-03.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Blue Harbor Logistics",
+   "invoice_number": "INV-20260003",
+   "total": "2966.98",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-04",
+  "source": "email",
+  "sender": "billing@blue.example.test",
+  "subject": "Invoice INV-20260004",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-04.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Blue Harbor Logistics",
+   "invoice_number": "INV-20260004",
+   "total": "4023.00",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-05",
+  "source": "email",
+  "sender": "billing@meridian.example.test",
+  "subject": "Invoice INV-20260005",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-05.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Meridian IT Parts",
+   "invoice_number": "INV-20260005",
+   "total": "3225.74",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-06",
+  "source": "email",
+  "sender": "billing@northwind.example.test",
+  "subject": "Invoice INV-20260006",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-06.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Northwind Paper Co",
+   "invoice_number": "INV-20260006",
+   "total": "5239.08",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-07",
+  "source": "email",
+  "sender": "billing@meridian.example.test",
+  "subject": "Invoice INV-20260007",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-07.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Meridian IT Parts",
+   "invoice_number": "INV-20260007",
+   "total": "549.18",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-08",
+  "source": "email",
+  "sender": "billing@kestrel.example.test",
+  "subject": "Invoice INV-20260008",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-08.png"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Kestrel Office Supply",
+   "invoice_number": "INV-20260008",
+   "total": "3204.14",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-09",
+  "source": "email",
+  "sender": "billing@northwind.example.test",
+  "subject": "Invoice INV-20260009",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-09.png"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Northwind Paper Co",
+   "invoice_number": "INV-20260009",
+   "total": "2424.60",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-10",
+  "source": "email",
+  "sender": "billing@acorn.example.test",
+  "subject": "Invoice INV-20260010",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-10.png"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Acorn Cleaning Services",
+   "invoice_number": "INV-20260010",
+   "total": "139.86",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-11",
+  "source": "email",
+  "sender": "billing@kestrel.example.test",
+  "subject": "Invoice INV-20260011",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-11.png"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Kestrel Office Supply",
+   "invoice_number": "INV-20260011",
+   "total": "3539.38",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-12",
+  "source": "email",
+  "sender": "billing@kestrel.example.test",
+  "subject": "Invoice INV-20260012",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-12.png"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Kestrel Office Supply",
+   "invoice_number": "INV-20260012",
+   "total": "1705.32",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-13",
+  "source": "email",
+  "sender": "billing@meridian.example.test",
+  "subject": "Invoice INV-20260013",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-13.png"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Meridian IT Parts",
+   "invoice_number": "INV-20260013",
+   "total": "2254.07",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "inv-14",
+  "source": "email",
+  "sender": "billing@blue.example.test",
+  "subject": "Invoice INV-20260014",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-14.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Blue Harbor Logistics",
+   "invoice_number": "INV-20260014",
+   "total": "647.20",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "inv-15",
+  "source": "email",
+  "sender": "billing@acorn.example.test",
+  "subject": "Invoice INV-20260015",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-15.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Acorn Cleaning Services",
+   "invoice_number": "INV-20260015",
+   "total": "3574.00",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "inv-16",
+  "source": "email",
+  "sender": "billing@northwind.example.test",
+  "subject": "Invoice INV-20260016",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-16.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Northwind Paper Co",
+   "invoice_number": "INV-20260016",
+   "total": "1722.88",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "inv-17",
+  "source": "email",
+  "sender": "billing@blue.example.test",
+  "subject": "Invoice INV-20260017",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-17.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Blue Harbor Logistics",
+   "invoice_number": "INV-20260017",
+   "total": "13824.00",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "inv-18",
+  "source": "email",
+  "sender": "billing@acorn.example.test",
+  "subject": "Invoice INV-20260018",
+  "body": "Please find our invoice attached.",
+  "attachments": [
+   "invoice-18.pdf"
+  ],
+  "truth": {
+   "category": "invoice",
+   "vendor": "Acorn Cleaning Services",
+   "invoice_number": "INV-20260018",
+   "total": "13824.00",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "ord-00",
+  "source": "email",
+  "sender": "Tom Becker <tom@becker.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n19 x USB-C dock\n5 x Toner cartridge 85A\n9 x Monitor 27in\n\nDeliver to 12 Market St, Springfield by 2027-01-09.\nPO BEC-000\n\nThanks,\nTom Becker, Becker Bikes",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 3,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-01",
+  "source": "email",
+  "sender": "Lena Fischer <lena@fischer.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n2 x A4 copy paper, box\n13 x Desk chair\n\nDeliver to 12 Market St, Springfield by 2027-01-07.\nPO FIS-001\n\nThanks,\nLena Fischer, Fischer Dental",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 2,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-02",
+  "source": "email",
+  "sender": "Maya Chen <maya@brightline.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n6 x A4 copy paper, box\n\nDeliver to 12 Market St, Springfield by 2027-01-13.\nPO BRI-002\n\nThanks,\nMaya Chen, Brightline Studio",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 1,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-03",
+  "source": "email",
+  "sender": "Omar Haddad <omar@haddad.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n13 x Coffee beans 1kg\n3 x USB-C dock\n\nDeliver to 12 Market St, Springfield by 2027-01-10.\nPO HAD-003\n\nThanks,\nOmar Haddad, Haddad & Sons",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 2,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-04",
+  "source": "email",
+  "sender": "Tom Becker <tom@becker.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n8 x Desk chair\n5 x A4 copy paper, box\n\nDeliver to 12 Market St, Springfield by 2027-01-18.\nPO BEC-004\n\nThanks,\nTom Becker, Becker Bikes",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 2,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-05",
+  "source": "email",
+  "sender": "Lena Fischer <lena@fischer.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n8 x USB-C dock\n2 x Desk chair\n3 x Coffee beans 1kg\n\nDeliver to 12 Market St, Springfield by 2027-01-07.\nPO FIS-005\n\nThanks,\nLena Fischer, Fischer Dental",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 3,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-06",
+  "source": "email",
+  "sender": "Lena Fischer <lena@fischer.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n19 x Monitor 27in\n\nDeliver to 12 Market St, Springfield by 2027-01-16.\nPO FIS-006\n\nThanks,\nLena Fischer, Fischer Dental",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 1,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-07",
+  "source": "email",
+  "sender": "Tom Becker <tom@becker.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n16 x Toner cartridge 85A\n10 x USB-C dock\n\nDeliver to 12 Market St, Springfield by 2027-01-07.\nPO BEC-007\n\nThanks,\nTom Becker, Becker Bikes",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 2,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-08",
+  "source": "email",
+  "sender": "Lena Fischer <lena@fischer.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n20 x Monitor 27in\n6 x USB-C dock\n\nDeliver to 12 Market St, Springfield by 2027-01-16.\nPO FIS-008\n\nThanks,\nLena Fischer, Fischer Dental",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 2,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "ord-09",
+  "source": "email",
+  "sender": "Priya Nair <priya@lotus.example.test>",
+  "subject": "Purchase order",
+  "body": "Hi,\n\nPlease send us the following:\n12 x A4 copy paper, box\n\nDeliver to 12 Market St, Springfield by 2027-01-07.\nPO LOT-009\n\nThanks,\nPriya Nair, Lotus Yoga",
+  "attachments": [],
+  "truth": {
+   "category": "order",
+   "items": 1,
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-00",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Omar Haddad\nCompany: Haddad & Sons\nEmail: omar@haddad.example.test\nMessage: We are 58 people and want a demo of your inventory product. Budget around $8k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "omar@haddad.example.test",
+   "company": "Haddad & Sons",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-01",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Lena Fischer\nCompany: Fischer Dental\nEmail: lena@fischer.example.test\nMessage: We are 17 people and want a demo of your billing product. Budget around $25k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "lena@fischer.example.test",
+   "company": "Fischer Dental",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-02",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Aisha Bello\nCompany: Bello Foods\nEmail: aisha@bello.example.test\nMessage: We are 13 people and want a demo of your scheduling product. Budget around $17k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "aisha@bello.example.test",
+   "company": "Bello Foods",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-03",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Tom Becker\nCompany: Becker Bikes\nMessage: We are 49 people and want a demo of your billing product. Budget around $25k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": null,
+   "company": "Becker Bikes",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "lead-04",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Aisha Bello\nCompany: Bello Foods\nEmail: aisha@bello.example.test\nMessage: We are 51 people and want a demo of your scheduling product. Budget around $10k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "aisha@bello.example.test",
+   "company": "Bello Foods",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-05",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Lena Fischer\nCompany: Fischer Dental\nEmail: lena@fischer.example.test\nMessage: We are 32 people and want a demo of your inventory product. Budget around $24k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "lena@fischer.example.test",
+   "company": "Fischer Dental",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-06",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Maya Chen\nCompany: Brightline Studio\nEmail: maya@brightline.example.test\nMessage: We are 36 people and want a demo of your billing product. Budget around $22k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "maya@brightline.example.test",
+   "company": "Brightline Studio",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-07",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Lena Fischer\nCompany: Fischer Dental\nMessage: We are 13 people and want a demo of your scheduling product. Budget around $2k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": null,
+   "company": "Fischer Dental",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "lead-08",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Aisha Bello\nCompany: Bello Foods\nEmail: aisha@bello.example.test\nMessage: We are 55 people and want a demo of your scheduling product. Budget around $17k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "aisha@bello.example.test",
+   "company": "Bello Foods",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "lead-09",
+  "source": "form",
+  "sender": "website form",
+  "subject": "Contact form: demo request",
+  "body": "Name: Priya Nair\nCompany: Lotus Yoga\nEmail: priya@lotus.example.test\nMessage: We are 79 people and want a demo of your billing product. Budget around $9k per year.",
+  "attachments": [],
+  "truth": {
+   "category": "lead",
+   "email": "priya@lotus.example.test",
+   "company": "Lotus Yoga",
+   "decision": "auto"
+  }
+ },
+ {
+  "id": "sup-00",
+  "source": "email",
+  "sender": "Tom Becker <tom@example.test>",
+  "subject": "Problem",
+  "body": "Hello,\nYour last delivery was missing two boxes.\nCan you help?\nTom Becker",
+  "attachments": [],
+  "truth": {
+   "category": "support",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "sup-01",
+  "source": "email",
+  "sender": "Diego Ruiz <diego@example.test>",
+  "subject": "Problem",
+  "body": "Hello,\nYour last delivery was missing two boxes.\nCan you help?\nDiego Ruiz",
+  "attachments": [],
+  "truth": {
+   "category": "support",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "sup-02",
+  "source": "email",
+  "sender": "Lena Fischer <lena@example.test>",
+  "subject": "Problem",
+  "body": "Hello,\nThe dock we bought stopped charging the laptop.\nCan you help?\nLena Fischer",
+  "attachments": [],
+  "truth": {
+   "category": "support",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "sup-03",
+  "source": "email",
+  "sender": "Tom Becker <tom@example.test>",
+  "subject": "Problem",
+  "body": "Hello,\nYour last delivery was missing two boxes.\nCan you help?\nTom Becker",
+  "attachments": [],
+  "truth": {
+   "category": "support",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "sup-04",
+  "source": "email",
+  "sender": "Maya Chen <maya@example.test>",
+  "subject": "Problem",
+  "body": "Hello,\nThe dock we bought stopped charging the laptop.\nCan you help?\nMaya Chen",
+  "attachments": [],
+  "truth": {
+   "category": "support",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "sup-05",
+  "source": "email",
+  "sender": "Aisha Bello <aisha@example.test>",
+  "subject": "Problem",
+  "body": "Hello,\nThe dock we bought stopped charging the laptop.\nCan you help?\nAisha Bello",
+  "attachments": [],
+  "truth": {
+   "category": "support",
+   "decision": "review"
+  }
+ },
+ {
+  "id": "spam-00",
+  "source": "email",
+  "sender": "promo0@bulk.example.test",
+  "subject": "Important",
+  "body": "Congratulations! You are our lucky winner, claim your prize now.",
+  "attachments": [],
+  "truth": {
+   "category": "spam",
+   "decision": "discard"
+  }
+ },
+ {
+  "id": "spam-01",
+  "source": "email",
+  "sender": "promo1@bulk.example.test",
+  "subject": "Important",
+  "body": "Boost your SEO ranking 300% in 7 days. Reply now for a free audit!",
+  "attachments": [],
+  "truth": {
+   "category": "spam",
+   "decision": "discard"
+  }
+ },
+ {
+  "id": "spam-02",
+  "source": "email",
+  "sender": "promo2@bulk.example.test",
+  "subject": "Important",
+  "body": "Your mailbox is full. Verify your account here to keep receiving email.",
+  "attachments": [],
+  "truth": {
+   "category": "spam",
+   "decision": "discard"
+  }
+ },
+ {
+  "id": "spam-03",
+  "source": "email",
+  "sender": "promo3@bulk.example.test",
+  "subject": "Important",
+  "body": "Congratulations! You are our lucky winner, claim your prize now.",
+  "attachments": [],
+  "truth": {
+   "category": "spam",
+   "decision": "discard"
+  }
+ },
+ {
+  "id": "spam-04",
+  "source": "email",
+  "sender": "promo4@bulk.example.test",
+  "subject": "Important",
+  "body": "Boost your SEO ranking 300% in 7 days. Reply now for a free audit!",
+  "attachments": [],
+  "truth": {
+   "category": "spam",
+   "decision": "discard"
+  }
+ }
+]
