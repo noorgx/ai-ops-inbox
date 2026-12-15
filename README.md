@@ -33,6 +33,15 @@ The LLM column is empty on purpose: the calls are billed, so they run only with 
 
 ![Review queue](docs/review-queue.png)
 
+## Screenshots
+Local stack after `scripts/e2e.py`: 50 samples through SMTP and the form webhook, rules provider (no API key).
+
+| | |
+|---|---|
+| ![Review](docs/screenshots/01-review-queue.png) **Review queue:** 25 items held, each with the check that failed | ![Mailpit](docs/screenshots/02-mailpit-intake.png) **Intake mailbox** (Mailpit) with the sample emails |
+| ![Flow](docs/screenshots/03-n8n-mailbox-intake.png) **n8n mailbox intake:** poll every minute, one item per message, send to the API | ![Executions](docs/screenshots/04-n8n-executions.png) **n8n executions:** 46 production runs, 0 failed |
+| ![API](docs/screenshots/05-api-docs.png) **API** (OpenAPI 3.1) | |
+
 ## How routing works ([ADR 2](docs/adr/0002-checks-not-self-confidence.md))
 
 - One Pydantic schema is the structured-output format for every provider.
