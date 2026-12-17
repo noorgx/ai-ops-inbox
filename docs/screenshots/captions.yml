@@ -1,0 +1,5 @@
+01-review-queue.png: "Review queue: 25 items held, each with the check that failed"
+02-mailpit-intake.png: "Intake mailbox (Mailpit) with the sample emails"
+03-n8n-mailbox-intake.png: "n8n mailbox intake: poll every minute, one item per message, send to the API"
+04-n8n-executions.png: "n8n executions: 46 production runs, 0 failed"
+05-api-docs.png: "API (OpenAPI 3.1)"
